@@ -1,11 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Event</title>
+
+    <style>
+        button {
+            line-height: 30px;
+            background-color: lime;
+            border: none;
+            padding: 20px;
+            font-size: 20px;
+            cursor: pointer;
+            margin: 5px;
+        }
+    </style>
 </head>
+
 <body>
-    
+
+    <button id="btn1">Click me 1</button>
+    <button id="btn2">Click me 2</button>
+    <button id="btn3">Click me 3</button>
+
+    <br><br>
+
+    <a href="https://youtube.com" id="yt" target="_blank">YouTube</a>
+
+    <h1>Click 1-e click 2 dairevi olsun</h1>
+    <h1>Click 2-ye hover edende arxasi goy olsun</h1>
+    <h1>Click 3-e basanda saytin arxasi qara yazilar ag olsun</h1>
+    <h1>Saytda coxlu yazi yasin ki scroll emele gelsin ve sayti scroll edende saytin arxa fonu qara olsun</h1>
+    <h1>Youtube duymesine basanda, click 2 yox olsun</h1>
+
+    <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Iusto debitis, quod eligendi nihil architecto
+        repellendus illum, ab fugit quibusdam praesentium non quas voluptatibus qui nam rem accusantium ratione tenetur,
+        expedita delectus? Ullam, ipsa. Itaque iste laboriosam cumque dolore necessitatibus aspernatur qui harum
+        consectetur soluta blanditiis quasi earum repellat consequatur possimus inventore vero vitae ducimus molestias,
+        minus dolorum dolorem beatae dicta aut. Amet magni sunt qui a consequuntur molestiae fuga cumque illo delectus
+        iure eos quod officia enim nesciunt vero explicabo voluptatibus esse necessitatibus quasi, nemo magnam earum?
+        Ex praesentium magni, sequi, quasi libero quas fugit minus nemo, voluptas eligendi iste?
+    </p>
+
+    <script>
+        const btn1 = document.getElementById("btn1");
+        const btn2 = document.getElementById("btn2");
+        const btn3 = document.getElementById("btn3");
+        const yt = document.getElementById("yt");
+
+        btn1.addEventListener("click", () => {
+            btn2.style.borderRadius = "50%";
+        });
+
+        btn2.addEventListener("mouseenter", () => {
+            btn2.style.backgroundColor = "blue";
+            btn2.style.color = "white";
+        });
+
+        btn2.addEventListener("mouseleave", () => {
+            btn2.style.backgroundColor = "lime";
+            btn2.style.color = "black";
+        });
+
+        let dark = false;
+        btn3.addEventListener("click", () => {
+            if (!dark) {
+                document.body.style.backgroundColor = "black";
+                document.body.style.color = "white";
+                dark = true;
+            } else {
+                document.body.style.backgroundColor = "white";
+                document.body.style.color = "black";
+                dark = false;
+            }
+        });
+
+        window.addEventListener("scroll", () => {
+            document.body.style.backgroundColor = "blue";
+            document.body.style.color = "white";
+        });
+
+        /* 5️⃣ YouTube click → Click 2 yox olsun */
+        yt.addEventListener("click", () => {
+            btn2.style.display = "none";
+        });
+    </script>
+
 </body>
 </html>
